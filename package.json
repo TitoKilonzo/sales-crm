@@ -1,0 +1,15 @@
+{
+  "name": "sales-crm",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @sales-crm/api\" \"npm run dev -w @sales-crm/web\"",
+    "build": "npm run build -w @sales-crm/api && npm run build -w @sales-crm/web",
+    "test": "npm run test -w @sales-crm/api",
+    "db:generate": "npm run db:generate -w @sales-crm/api",
+    "db:migrate": "npm run db:migrate -w @sales-crm/api",
+    "db:seed": "npm run db:seed -w @sales-crm/api"
+  },
+  "devDependencies": {"concurrently": "^9.1.2"}
+}
